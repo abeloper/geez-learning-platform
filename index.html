@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ge'ez For All - Language Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+    <div class="ancient-book">
+        <div class="decorative-corner corner-tl"></div>
+        <div class="decorative-corner corner-tr"></div>
+        <div class="decorative-corner corner-bl"></div>
+        <div class="decorative-corner corner-br"></div>
+        
+        <div class="book-header">
+            <h1>ግዕዝ ለሁሉ / Ge'ez hundaaf </h1>
+            <p>Ge'ez For All - Let Learn The Secret Language</p>
+            <div class="language-flags">
+                <div class="language-flag" title="Ge'ez">ግዕዝ</div>
+                <div class="language-flag" title="Amharic">አማ</div>
+                <div class="language-flag" title="Afaan Oromo">Oromoo</div>
+                <div class="language-flag" title="English">EN</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>Languages</h2>
+                
+                <select class="language-select" id="languageSelect">
+                    <option value="amharic">Amharic (አማርኛ)</option>
+                    <option value="geez">Ge'ez (ግዕዝ)</option>
+                    <option value="oromo">Afaan Oromo (Oromoo)</option>
+                    <option value="english">English</option>
+                </select>
+                
+                <h2>Categories</h2>
+                
+                <div class="categories" id="categories">
+                    <div class="category active" data-category="greetings">
+                        <i class="fas fa-handshake"></i>
+                        <span>Greetings</span>
+                    </div>
+                    <div class="category" data-category="numbers">
+                        <i class="fas fa-sort-numeric-down"></i>
+                        <span>Numbers</span>
+                    </div>
+                    <div class="category" data-category="family">
+                        <i class="fas fa-users"></i>
+                        <span>Family</span>
+                    </div>
+                    <div class="category" data-category="food">
+                        <i class="fas fa-utensils"></i>
+                        <span>Food & Dining</span>
+                    </div>
+                    <div class="category" data-category="common">
+                        <i class="fas fa-comments"></i>
+                        <span>Common Phrases</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="content-header">
+                    <h1 id="currentCategory">Greetings</h1>
+                    <div class="stats">
+                        <div class="stat-box">
+                            <h3 id="wordsLearned">0</h3>
+                            <p>Words</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3 id="lessonsCompleted">0</h3>
+                            <p>Lessons</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3 id="progressPercent">0%</h3>
+                            <p>Progress</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                
+                <div class="flashcard">
+                    <div class="flashcard-text" id="flashcardWord">ሰላም</div>
+                    <div class="flashcard-translation" id="flashcardTranslation">Peace/Hello</div>
+                    <div class="flashcard-geez" id="flashcardGeez">ፀሎተ ሰላም</div>
+                    <div class="flashcard-actions">
+                        <button class="flashcard-btn" id="pronounceBtn">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button class="flashcard-btn" id="flipBtn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button class="flashcard-btn" id="favoriteBtn">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flashcard-nav">
+                    <button class="btn btn-outline" id="prevBtn">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn btn-primary" id="nextBtn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="words">Words</div>
+                        <div class="tab" data-tab="phrases">Phrases</div>
+                        <div class="tab" data-tab="quiz">Quiz</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="words">
+                        <div class="word-list" id="wordList">
+                            <!-- Words will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="phrases">
+                        <div class="word-list" id="phraseList">
+                            <!-- Phrases will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="quiz">
+                        <div class="quiz-container">
+                            <div class="quiz-question" id="quizQuestion">
+                                What is the Ge'ez word for "Hello"?
+                            </div>
+                            
+                            <div class="quiz-options" id="quizOptions">
+                                <!-- Quiz options will be populated by JavaScript -->
+                            </div>
+                            
+                            <div class="quiz-nav">
+                                <button class="btn btn-outline" id="quizPrevBtn">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button class="btn btn-primary" id="checkAnswerBtn">
+                                    Check Answer
+                                </button>
+                                <button class="btn btn-primary" id="quizNextBtn">
+                                    Next <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="remember">
+        <div>ማስታወሻ / Remember</div>
+        <p>ይህን መተግበርያ (application) ለሙከራ ነው የሠራሁት ፤ በሳትኩ በገደፍኩ አርሙኝ እታረማለሁ ። አመሰግናለሁ !</p>
+        <p>Appilikeeshiniin kun qorannoof kan uumame yoo ta’u; dogongora yoon hojjedhe na sirreessaa. Galatoomaa!</p>
+        <p>I noticed a pronunciation/spelling error in the app. As a student, I'm eager to help correct it. Thank you!</p>
+      </div>
+      <hr>
+        <footer>
+            <div class="footer-content">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <p>@Abeje Goshu 2025</p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
